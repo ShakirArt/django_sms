@@ -1,0 +1,104 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+  <div class="content container-fluid">
+    <div class="page-header">
+      <div class="row">
+        <div class="col-sm-12">
+          <h3 class="page-title">Welcome, Admin!</h3>
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item active">Dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card dash-widget">
+          <div class="card-body d-flex align-items-center">
+            
+            <div class="dash-widget-info">
+              <h4>{{ total_students }}</h4>
+              <span>Total Students</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card dash-widget">
+          <div class="card-body d-flex align-items-center">
+            
+            <div class="dash-widget-info">
+              <h4>{{ total_teachers }}</h4>
+              <span>Total Teachers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card dash-widget">
+          <div class="card-body d-flex align-items-center">
+            
+            <div class="dash-widget-info">
+              <h4>{{ total_notices }}</h4>
+              <span>Total Notices</span>
+            </div>
+          </div>
+        </div>
+      </div>
+   </div>
+
+   <div class="row">
+         <!-- Best Student Card -->
+         <div class="col-md-6 col-lg-4">
+            <div class="card">
+               <div class="card-body text-center">
+                  <h5 class="card-title">🏅 Best Student</h5>
+                  {% if best_student.s_img %}
+                     <img src="{{ best_student.s_img.url }}" class="rounded-circle mb-3" width="120" height="120" alt="Student Image">
+                  {% else %}
+                     <img src="{% static 'assets/img/default-student.png' %}" class="rounded-circle mb-3" width="120" height="120" alt="No Image">
+                  {% endif %}
+                  <h6>{{ best_student.first_name }} {{ best_student.last_name }}</h6>
+                  <p>Class: {{ best_student.s_class }} | Section: {{ best_student.section }}</p>
+               </div>
+            </div>
+         </div>
+
+         <!-- Best Teacher Card -->
+         <div class="col-md-6 col-lg-4">
+            <div class="card">
+               <div class="card-body text-center">
+                  <h5 class="card-title">🎓 Best Teacher</h5>
+                  {% if best_teacher.t_img %}
+                     <img src="{{ best_teacher.t_img.url }}" class="rounded-circle mb-3" width="120" height="120" alt="Teacher Image">
+                  {% else %}
+                     <img src="{% static 'assets/img/default-teacher.png' %}" class="rounded-circle mb-3" width="120" height="120" alt="No Image">
+                  {% endif %}
+                  <h6>{{ best_teacher.first_name }} {{ best_teacher.last_name }}</h6>
+                  <p>Subject: {{ best_teacher.sub }}</p>
+               </div>
+            </div>
+         </div>
+   </div> 
+
+       
+    
+  </div>
+</div>
+
+<script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'assets/js/popper.min.js' %}"></script>
+<script src="{% static 'assets/plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{% static 'assets/plugins/apexchart/apexcharts.min.js' %}"></script>
+<script src="{% static 'assets/plugins/apexchart/chart-data.js' %}"></script>
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+{% endblock %}

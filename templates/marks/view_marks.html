@@ -1,0 +1,42 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+  <div class="content container-fluid">
+    <div class="page-header">
+      <div class="row">
+        <div class="col">
+          <h3 class="page-title">Marks</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        {% for mark in marks %}
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title text-primary">{{ mark.student_name }}</h5>
+            <p class="card-text"><strong>Student ID:</strong> {{ mark.student_id }}</p>
+            <p class="card-text"><strong>Subject:</strong> {{ mark.subject }}</p>
+            <p class="card-text"><strong>Marks:</strong> {{ mark.marks }}</p>
+            <p class="text-muted mt-2">Uploaded on {{ mark.uploaded_at|date:"d M Y H:i" }}</p>
+          </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-info text-center">No marks uploaded yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'assets/js/popper.min.js' %}"></script>
+<script src="{% static 'assets/plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+{% endblock %}
